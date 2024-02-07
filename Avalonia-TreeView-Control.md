@@ -4,8 +4,10 @@ each level we want to track a name and for the meeting  we need a collection of 
 
 namespace AvaloniaTreeView.Models
 {
+
     public class Department
     {
         public string DepartmentName { get; set; }
     }
+
 }

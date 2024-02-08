@@ -61,3 +61,7 @@ With ViewModel data Collection TreeView bound to our ViewModel ScheduledMeetings
         </TreeView.DataTemplates>
     </TreeView>
 
+
+![image](https://github.com/robinsonjoosa/CSharpAvaloniaControls/assets/101113255/a5a391a9-01a9-426a-9f6a-1cfa7377573c)
+
+

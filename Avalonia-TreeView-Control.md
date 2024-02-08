@@ -11,3 +11,53 @@ namespace AvaloniaTreeView.Models
     }
 
 }
+
+
+ public class Meeting
+    {
+        public string MeetingName { get; set; }
+
+        public ObservableCollection<Department> Departments { get; }
+        
+    }
+
+The top level Meetings are populated from  ViewModel 
+
+
+public class MainWindowViewModel : ViewModelBase
+    {
+        public ObservableCollection<Meeting> ScheduledMeetings { get; }
+
+        public MainWindowViewModel()
+        {
+            ScheduledMeetings = new ObservableCollection<Meeting>(FillLeague());
+        }
+}
+
+With ViewModel data Collection TreeView bound to our ViewModel ScheduledMeetings 
+
+
+ <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <TreeView Items="{Binding ScheduledMeetings}">
+        <TreeView.DataTemplates>
+            <TreeDataTemplate DataType="models:Meeting" ItemsSource="{Binding Departments}">
+                <TextBlock Foreground="Red" Text="{Binding MeetingName}" />
+            </TreeDataTemplate>
+            <TreeDataTemplate DataType="models:Department" ItemsSource="{Binding Eployees}">
+                <TextBlock Foreground="Green" Text="{Binding DepartmentName}" />
+            </TreeDataTemplate>
+            <TreeDataTemplate DataType="models:Employee" ItemsSource="{Binding Eployees}">
+                <TextBlock Text="{Binding Name}" />
+            </TreeDataTemplate>    
+            <DataTemplate DataType="models:Manager">
+                <TextBlock Text="{Binding ProperName}" />
+            </DataTemplate>    
+            <DataTemplate>
+                <TextBlock Text="{Binding}" />
+            </DataTemplate>
+        </TreeView.DataTemplates>
+    </TreeView>
+
